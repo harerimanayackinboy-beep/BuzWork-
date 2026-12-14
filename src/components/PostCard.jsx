@@ -5,6 +5,7 @@ import { useAuth } from '../auth'
 import { KINDS, fetchMoreImages, postUrl, FEED_IMAGES } from '../lib/posts'
 import Comments from './Comments'
 import ReportButton from './ReportButton'
+import Lightbox from './Lightbox'
 import { whatsappLink } from '../lib/whatsapp'
 import { useT } from '../i18n'
 import { getDataSaver } from '../lib/dataSaver'
@@ -152,9 +153,7 @@ export default function PostCard({ kind, post, onDeleted }) {
       )}
       {moreImages && <button className="link" onClick={loadMore}>{t('card.moreImages')}</button>}
       {zoomUrl && (
-        <div className="lightbox" onClick={() => setZoomUrl(null)}>
-          <img src={zoomUrl} alt="" />
-        </div>
+        <Lightbox url={zoomUrl} onClose={() => setZoomUrl(null)} />
       )}
 
       {editing ? (
@@ -250,9 +249,7 @@ export function Avatar({ profile, size = 40, zoomable = false }) {
         onClick={() => setOpen(true)}
       />
       {open && (
-        <div className="lightbox" onClick={() => setOpen(false)}>
-          <img src={url} alt="" />
-        </div>
+        <Lightbox url={url} onClose={() => setOpen(false)} />
       )}
     </>
   )
